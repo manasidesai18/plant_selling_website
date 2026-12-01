@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Addresses | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <div class="section-heading">
+
+        <span>📍 Address Book</span>
+
+        <h2>My Addresses</h2>
+
+        <p>
+
+            Manage your delivery addresses.
+
+        </p>
+
+    </div>
+
+    <div style="text-align:right; margin-bottom:30px;">
+
+        <a href="{% url 'add_address' %}" class="shop-btn">
+
+            + Add New Address
+
+        </a>
+
+    </div>
+
+    {% if addresses %}
+
+        {% for address in addresses %}
+
+        <div class="address-card">
+
+            <h3>{{ address.full_name }}</h3>
+
+            <p>{{ address.phone }}</p>
+
+            <p>{{ address.address }}</p>
+
+            <p>{{ address.city }}, {{ address.state }}</p>
+
+            <p>{{ address.pincode }}</p>
+
+            <a href="{% url 'delete_address' address.id %}" class="delete-btn">
+
+                Delete
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>No Address Found</h2>
+
+            <p>
+
+                Add your first delivery address.
+
+            </p>
+
+            <a href="{% url 'add_address' %}" class="shop-btn">
+
+                Add Address
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

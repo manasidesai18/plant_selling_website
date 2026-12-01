@@ -1,0 +1,477 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PlantNest{% endblock %}</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     STICKY NAVIGATION AREA
+===================================================== -->
+
+<div class="sticky-navigation">
+
+
+    <!-- =====================================================
+         MAIN HEADER / NAVBAR
+    ===================================================== -->
+
+    <header class="header">
+
+        <div class="navbar">
+
+
+            <!-- LOGO -->
+
+            <a href="{% url 'home' %}" class="logo">
+
+                🌿
+
+                <span>PlantNest</span>
+
+            </a>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'shop' %}">
+                    Shop
+                </a>
+
+                <a href="{% url 'categories' %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'about' %}">
+                    About
+                </a>
+
+                <a href="{% url 'contact' %}">
+                    Contact
+                </a>
+
+            </nav>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="nav-icons">
+
+
+                <!-- SEARCH -->
+
+                <form
+                    action="/search/"
+                    method="GET"
+                    class="search-box"
+                >
+
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Search plants..."
+                        value="{{ query|default:'' }}"
+                    >
+
+                    <button type="submit">
+
+                        <img
+                            src="{% static 'icons/search.svg' %}"
+                            alt="Search"
+                        >
+
+                    </button>
+
+                </form>
+
+
+                <!-- WISHLIST -->
+
+                <a href="{% url 'wishlist' %}">
+
+                    <img
+                        src="{% static 'icons/heart.svg' %}"
+                        alt="Wishlist"
+                    >
+
+                </a>
+
+
+                <!-- CART -->
+
+                <a
+                    href="{% url 'cart' %}"
+                    class="cart-icon"
+                >
+
+                    <img
+                        src="{% static 'icons/shopping-cart.svg' %}"
+                        alt="Cart"
+                    >
+
+                    <span class="cart-count">
+
+                        {{ cart_count|default:"0" }}
+
+                    </span>
+
+                </a>
+
+
+                <!-- LOGIN / ACCOUNT -->
+
+                {% if user.is_authenticated %}
+
+                    <a
+                        href="{% url 'my_orders' %}"
+                        class="login-btn"
+                    >
+                        My Account
+                    </a>
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="login-btn"
+                    >
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="login-btn"
+                    >
+                        Login
+                    </a>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         ROUND BOTANICAL CATEGORY SHELF
+    ===================================================== -->
+
+    <nav class="category-navbar">
+
+
+        <div class="category-shelf">
+
+
+            <!-- CATEGORY INTRO -->
+
+            <div class="category-intro">
+
+                <span>
+                    EXPLORE
+                </span>
+
+                <h3>
+                    Find your<br>
+                    perfect plant
+                </h3>
+
+            </div>
+
+
+
+            <!-- CATEGORY SCROLL -->
+
+            <div class="category-scroll">
+
+
+                <!-- ALL PLANTS -->
+
+                <a
+                    href="{% url 'shop' %}"
+                    class="category-item all-category active"
+                >
+
+                    <div class="category-image all-icon">
+
+                        🌿
+
+                    </div>
+
+                    <span>
+                        All Plants
+                    </span>
+
+                </a>
+
+
+
+                <!-- DATABASE CATEGORIES -->
+
+                {% for category in categories %}
+
+                <a
+                    href="{% url 'category' category.id %}"
+                    class="category-item"
+                >
+
+                    <div class="category-image">
+
+
+                        {% if category.image %}
+
+                            <img
+                                src="{{ category.image.url }}"
+                                alt="{{ category.name }}"
+                            >
+
+                        {% else %}
+
+                            <span>
+                                🌱
+                            </span>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <span>
+
+                        {{ category.name }}
+
+                    </span>
+
+
+                </a>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </nav>
+
+
+</div>
+<!-- END STICKY NAVIGATION -->
+
+
+
+<!-- =====================================================
+     DJANGO MESSAGES
+===================================================== -->
+
+{% if messages %}
+
+<div class="message-container">
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     MAIN PAGE CONTENT
+===================================================== -->
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                🌿 PlantNest
+            </h2>
+
+            <p>
+
+                PlantNest provides healthy indoor plants,
+                decorative pots and simple care guides
+                to help you create a greener and healthier home.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'shop' %}">
+                        Shop
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'categories' %}">
+                        Categories
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'about' %}">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">
+                        Contact
+                    </a>
+                </li>
+
+                 <li>
+                    <a href="{% url 'feedback' %}">Feedback</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                📍 Sindhudurg, Maharashtra
+            </p>
+
+            <p>
+                📞 +91 98765 43210
+            </p>
+
+            <p>
+                ✉ support@plantnest.com
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <hr>
+
+
+    <p class="copyright">
+
+        © 2026 PlantNest. All Rights Reserved.
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     SCROLL POSITION
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const scrollPosition =
+        sessionStorage.getItem("scrollPosition");
+
+    if (scrollPosition !== null) {
+
+        window.scrollTo(
+            0,
+            parseInt(scrollPosition)
+        );
+
+        sessionStorage.removeItem("scrollPosition");
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

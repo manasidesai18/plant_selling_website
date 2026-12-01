@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+    <div class="about-container">
+
+        <div class="about-image">
+
+            <img src="{% static 'images/about.jpg' %}" alt="PlantNest">
+
+        </div>
+
+        <div class="about-content">
+
+            <h1>About PlantNest</h1>
+
+            <p>
+
+                PlantNest is an online indoor plant store that helps people
+                decorate their homes with healthy, beautiful plants.
+
+            </p>
+
+            <p>
+
+                We offer premium indoor plants, decorative pots and simple
+                care guides so everyone can enjoy gardening without difficulty.
+
+            </p>
+
+            <div class="about-boxes">
+
+                <div class="about-box">
+
+                    <h2>500+</h2>
+
+                    <p>Plants Sold</p>
+
+                </div>
+
+                <div class="about-box">
+
+                    <h2>100+</h2>
+
+                    <p>Happy Customers</p>
+
+                </div>
+
+                <div class="about-box">
+
+                    <h2>20+</h2>
+
+                    <p>Plant Varieties</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

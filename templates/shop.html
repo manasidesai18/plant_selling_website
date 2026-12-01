@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Shop | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="shop">
+
+    <!-- SHOP HEADING -->
+    <div class="section-heading">
+
+        <span>Our Collection</span>
+
+        <h1>Shop Indoor Plants</h1>
+
+        <p>
+            Find the perfect indoor plant for your home.
+        </p>
+
+    </div>
+
+
+    <!-- SHOP MAIN AREA -->
+    <div class="shop-layout">
+
+
+        <!-- =========================
+             LEFT SIDEBAR
+             ========================= -->
+
+        <aside class="shop-sidebar">
+
+            <h2>Browse</h2>
+
+            <!-- ALL PLANTS -->
+
+            <a href="{% url 'shop' %}"
+               class="shop-category active">
+
+                <span>🌿</span>
+                <span>All Plants</span>
+
+            </a>
+
+
+            <!-- CATEGORIES -->
+
+            {% for category in categories %}
+
+            <a href="{% url 'category' category.id %}"
+               class="shop-category">
+
+                {{ category.name }}
+
+            </a>
+
+            {% endfor %}
+
+        </aside>
+
+
+
+        <!-- =========================
+             RIGHT PRODUCT AREA
+             ========================= -->
+
+        <div class="shop-products">
+
+            <div class="product-grid">
+
+                {% for plant in plants %}
+
+                <!-- PRODUCT CARD -->
+
+                <div class="product-card">
+
+
+                    <!-- =========================
+                         PRODUCT IMAGE
+                         ========================= -->
+
+                    <div class="product-image">
+
+
+                        <!-- WISHLIST -->
+
+                        <a href="{% url 'add_wishlist' plant.id %}"
+                           class="plant-wishlist"
+                           title="Add to Wishlist">
+
+                            <span>♡</span>
+
+                        </a>
+
+
+
+                        <!-- PLANT IMAGE -->
+
+                        <img src="{{ plant.image.url }}"
+                             alt="{{ plant.name }}">
+
+
+
+                        <!-- BESTSELLER
+                             ONLY FOR FEATURED PLANTS -->
+
+                        {% if plant.featured %}
+
+                        <span class="product-tag">
+                            Bestseller
+                        </span>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         PRODUCT INFORMATION
+                         ========================= -->
+
+                    <div class="product-content">
+
+
+                        <!-- CATEGORY -->
+
+                        <small>
+                            {{ plant.category.name }}
+                        </small>
+
+
+
+                        <!-- PLANT NAME -->
+
+                        <h3>
+                            {{ plant.name }}
+                        </h3>
+
+
+
+                        <!-- PRICE -->
+
+                        <p class="product-price">
+                            ₹{{ plant.price }}
+                        </p>
+
+
+
+                        <!-- =========================
+                             BUTTONS
+                             ========================= -->
+
+                        <div class="product-buttons shop-product-buttons">
+
+
+                            <!-- VIEW DETAILS -->
+
+                            <a href="{% url 'plant_details' plant.id %}"
+                               class="shop-btn-outline">
+
+                                View Details
+
+                            </a>
+
+
+
+                            <!-- ADD TO CART -->
+
+                            {% if plant.stock > 0 %}
+
+                            <a href="{% url 'add_cart' plant.id %}"
+                               class="shop-btn-main">
+
+                                🛒 Add to Cart
+
+                            </a>
+
+
+                            <!-- OUT OF STOCK -->
+
+                            {% else %}
+
+                            <button type="button"
+                                    class="shop-btn-disabled"
+                                    disabled>
+
+                                Out of Stock
+
+                            </button>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% empty %}
+
+                <!-- NO PRODUCTS -->
+
+                <h3 class="no-products">
+                    No Plants Available
+                </h3>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+My Orders | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <div class="orders-header">
+
+        <h1>📦 My Orders</h1>
+
+        <p>Track all your plant purchases.</p>
+
+    </div>
+
+    {% if orders %}
+
+    <div class="orders-list">
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <!-- ORDER HEADER -->
+
+            <div class="order-top">
+
+                <h2>Order #{{ order.id }}</h2>
+
+                <span class="status">
+                    {{ order.status }}
+                </span>
+
+            </div>
+
+            <p class="payment-method">
+                Payment: <strong>{{ order.payment_method }}</strong>
+            </p>
+
+            <hr>
+
+            <!-- CUSTOMER INFORMATION -->
+
+            <div class="order-info">
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ order.customer_name }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ order.email }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ order.phone }}
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    {{ order.address }}
+                </p>
+
+                <p>
+                    <strong>City:</strong>
+                    {{ order.city }}
+                </p>
+
+                <p>
+                    <strong>Pincode:</strong>
+                    {{ order.pincode }}
+                </p>
+
+            </div>
+
+            <hr>
+
+            <!-- ORDER ITEMS -->
+
+            <div class="ordered-products">
+
+                <h3>🌿 Plants Ordered</h3>
+
+                {% for item in order.items.all %}
+
+                <div class="ordered-product">
+
+                    <div class="ordered-product-image">
+
+                        <img
+                            src="{{ item.plant.image.url }}"
+                            alt="{{ item.plant.name }}"
+                        >
+
+                    </div>
+
+                    <div class="ordered-product-details">
+
+                        <h4>
+                            {{ item.plant.name }}
+                        </h4>
+
+                        <p>
+                            Quantity:
+                            <strong>{{ item.quantity }}</strong>
+                        </p>
+
+                        <p>
+                            Price:
+                            ₹{{ item.price }}
+                        </p>
+
+                        <p>
+                            Subtotal:
+                            ₹{{ item.subtotal }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+            <!-- ORDER TOTAL -->
+
+            <div class="order-bottom">
+
+                <h3>
+                    Total : ₹{{ order.total }}
+                </h3>
+
+                <small>
+                    Ordered on:
+                    {{ order.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-orders">
+
+        <img
+            src="{% static 'images/no-orders.png' %}"
+            alt="No Orders"
+        >
+
+        <h2>No Orders Yet</h2>
+
+        <p>
+            You haven't placed any order.
+        </p>
+
+        <a
+            href="{% url 'shop' %}"
+            class="shop-btn-main"
+        >
+            Start Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

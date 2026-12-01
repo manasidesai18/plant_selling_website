@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Wishlist | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="wishlist-page">
+
+    <!-- ==========================
+         WISHLIST HEADER
+    =========================== -->
+
+    <div class="wishlist-header">
+
+        <h1>🌿 My Wishlist</h1>
+
+        <p>Your favourite indoor plants.</p>
+
+    </div>
+
+
+    <!-- ==========================
+         WISHLIST ITEMS
+    =========================== -->
+
+    {% if wishlist_items %}
+
+    <div class="wishlist-grid">
+
+        {% for item in wishlist_items %}
+
+        <div class="wishlist-card">
+
+            <!-- Plant Image -->
+
+            <img
+                src="{{ item.plant.image.url }}"
+                alt="{{ item.plant.name }}"
+            >
+
+
+            <!-- Plant Information -->
+
+            <div class="wishlist-content">
+
+                <small>
+                    {{ item.plant.category.name }}
+                </small>
+
+                <h3>
+                    {{ item.plant.name }}
+                </h3>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p class="wishlist-price">
+                    ₹{{ item.plant.price }}
+                </p>
+
+
+                <!-- ==========================
+                     STOCK
+                =========================== -->
+
+                {% if item.plant.stock > 0 %}
+
+                    <p class="in-stock">
+                        ✔ In Stock ({{ item.plant.stock }})
+                    </p>
+
+                {% else %}
+
+                    <p class="out-stock">
+                        ✕ Out of Stock
+                    </p>
+
+                {% endif %}
+
+
+                <!-- ==========================
+                     BUTTONS
+                =========================== -->
+
+                <div class="wishlist-buttons">
+
+                    {% if item.plant.stock > 0 %}
+
+                        <a
+                            href="{% url 'add_cart' item.plant.id %}"
+                            class="shop-btn-main"
+                        >
+                            🛒 Add to Cart
+                        </a>
+
+                    {% else %}
+
+                        <button
+                            type="button"
+                            class="shop-btn-disabled"
+                            disabled
+                        >
+                            Out of Stock
+                        </button>
+
+                    {% endif %}
+
+
+                    <a
+                        href="{% url 'remove_wishlist' item.plant.id %}"
+                        class="shop-btn-outline"
+                    >
+                        Remove
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ==========================
+         EMPTY WISHLIST
+    =========================== -->
+
+    {% else %}
+
+    <div class="empty-wishlist">
+
+        <h2>Your Wishlist is Empty</h2>
+
+        <p>
+            Add your favourite plants to your wishlist.
+        </p>
+
+        <a
+            href="{% url 'shop' %}"
+            class="shop-btn-main"
+        >
+            Browse Plants
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,403 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Home | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+HERO SECTION
+========================================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="hero-badge">
+            🌿 India's Premium Indoor Plant Store
+        </span>
+
+        <h1>
+            Bring Nature
+            <br>
+            Into Every Corner
+            <br>
+            Of Your Home
+        </h1>
+
+        <p>
+            Discover beautiful indoor plants, decorative pots,
+            premium planters and easy care guides to create
+            a greener and healthier living space.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'shop' %}" class="shop-btn">
+                Shop Now
+            </a>
+
+            <a href="{% url 'categories' %}" class="learn-btn">
+                Browse Categories
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+
+                <h2>500+</h2>
+
+                <span>Indoor Plants</span>
+
+            </div>
+
+            <div>
+
+                <h2>20+</h2>
+
+                <span>Categories</span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img src="{% static 'images/hero.png' %}" alt="Indoor Plant">
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+FEATURES
+========================================= -->
+
+<section class="home-features">
+
+    <div class="feature-card">
+
+        <div class="feature-icon">🌱</div>
+
+        <h3>Healthy Plants</h3>
+
+        <p>
+            Carefully selected healthy indoor plants.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="feature-icon">🚚</div>
+
+        <h3>Free Delivery</h3>
+
+        <p>
+            Fast delivery across selected locations.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="feature-icon">🪴</div>
+
+        <h3>Premium Pots</h3>
+
+        <p>
+            Stylish decorative pots for every home.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="feature-icon">💚</div>
+
+        <h3>Care Guide</h3>
+
+        <p>
+            Simple care instructions for every plant.
+        </p>
+
+    </div>
+
+</section>
+<!--=====================================
+SHOP BY CATEGORIES
+======================================-->
+
+<section class="categories">
+
+    <div class="section-heading">
+
+        <span>Explore</span>
+
+        <h2>Shop By Categories</h2>
+
+        <p>
+            Choose the perfect indoor plant for every space.
+        </p>
+
+    </div>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <a href="{% url 'category' category.id %}" class="category-link">
+
+            <div class="category-box">
+
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+
+                <div class="category-overlay">
+
+                    <h3>{{ category.name }}</h3>
+
+                    <span>Explore →</span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <h3 style="text-align:center;">
+            No Categories Available
+        </h3>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!--=====================================
+FEATURED PRODUCTS
+======================================-->
+
+<section class="featured-products">
+
+    <div class="section-heading">
+
+        <span>Our Collection</span>
+
+        <h2>Featured Indoor Plants</h2>
+
+        <p>
+            Handpicked indoor plants loved by our customers.
+        </p>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for plant in featured_plants %}
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <!-- WISHLIST HEART -->
+                <a href="{% url 'add_wishlist' plant.id %}"
+                   class="plant-wishlist"
+                   title="Add to Wishlist">
+
+                    <span>♡</span>
+
+                </a>
+
+                <!-- PLANT IMAGE -->
+                <img src="{{ plant.image.url }}"
+                     alt="{{ plant.name }}">
+
+                <span class="product-tag">
+                    Bestseller
+                </span>
+
+            </div>
+
+
+            <div class="product-content">
+
+                <small>
+                    {{ plant.category.name }}
+                </small>
+
+                <h3>
+                    {{ plant.name }}
+                </h3>
+
+                <p class="product-price">
+                    ₹{{ plant.price }}
+                </p>
+
+                <div class="product-buttons">
+
+                    <a href="{% url 'plant_details' plant.id %}"
+                       class="shop-btn-outline">
+                        View Details
+                    </a>
+
+                    <a href="{% url 'add_cart' plant.id %}"
+                       class="shop-btn-main">
+                        🛒 Add to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h3>No Plants Available</h3>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<!--=====================================
+PLANT CARE TIPS
+======================================-->
+
+<section class="care-section">
+
+    <div class="section-heading">
+
+        <span>Plant Guide</span>
+
+        <h2>Simple Plant Care Tips</h2>
+
+        <p>
+
+            Keep your indoor plants fresh, healthy and beautiful.
+
+        </p>
+
+    </div>
+
+    <div class="care-grid">
+
+        <div class="care-card">
+
+            <div class="care-icon">
+
+                💧
+
+            </div>
+
+            <h3>Water Carefully</h3>
+
+            <p>
+
+                Water plants only when the top soil becomes dry.
+
+            </p>
+
+        </div>
+
+        <div class="care-card">
+
+            <div class="care-icon">
+
+                ☀️
+
+            </div>
+
+            <h3>Indirect Sunlight</h3>
+
+            <p>
+
+                Keep plants in bright indirect sunlight for better growth.
+
+            </p>
+
+        </div>
+
+        <div class="care-card">
+
+            <div class="care-icon">
+
+                🌿
+
+            </div>
+
+            <h3>Healthy Soil</h3>
+
+            <p>
+
+                Use nutrient-rich soil with proper drainage.
+
+            </p>
+
+        </div>
+
+        <div class="care-card">
+
+            <div class="care-icon">
+
+                🪴
+
+            </div>
+
+            <h3>Repot Regularly</h3>
+
+            <p>
+
+                Repot plants every 1–2 years for healthy roots.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!--=====================================
+CALL TO ACTION
+======================================-->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <span class="cta-tag">
+            🌿 PlantNest
+        </span>
+
+        <h2>
+            Ready to Grow Your Indoor Garden?
+        </h2>
+
+        <p>
+            Browse premium indoor plants, stylish planters and simple care guides to create your perfect green space.
+        </p>
+
+        <a href="{% url 'shop' %}" class="cta-btn">
+            Explore Collection →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

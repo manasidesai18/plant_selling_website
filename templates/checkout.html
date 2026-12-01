@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Checkout | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="checkout-heading">
+
+        <h1>Checkout</h1>
+
+        <p>Complete your order</p>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="checkout-container">
+
+            <!-- LEFT -->
+
+            <div class="checkout-left">
+
+                <div class="checkout-card">
+
+                    <h2>Select Address</h2>
+
+                    {% for address in addresses %}
+
+                    <label class="address-card">
+
+                        <input type="radio"
+                               name="address"
+                               value="{{ address.id }}"
+                               required>
+
+                        <div>
+
+                            <h3>{{ address.full_name }}</h3>
+
+                            <p>{{ address.address }}</p>
+
+                            <p>{{ address.city }}</p>
+
+                            <p>{{ address.state }}</p>
+
+                            <p>{{ address.pincode }}</p>
+
+                            <p>{{ address.phone }}</p>
+
+                        </div>
+
+                    </label>
+
+                    {% endfor %}
+
+                    <a href="{% url 'add_address' %}" class="shop-btn-outline">
+
+                        + Add New Address
+
+                    </a>
+
+                </div>
+
+                <div class="checkout-card">
+
+    <h2>Payment Method</h2>
+
+    <label class="payment-option">
+
+        <input
+            type="radio"
+            name="payment"
+            value="Cash on Delivery"
+            checked
+            required
+        >
+
+        Cash on Delivery
+
+    </label>
+
+</div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="checkout-right">
+
+                <div class="summary-box">
+
+                    <h2>Order Summary</h2>
+
+                    <hr>
+
+                    {% for item in cart_items %}
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            {{ item.plant.name }}
+
+                            ×
+
+                            {{ item.quantity }}
+
+                        </span>
+
+                        <span>
+
+                            ₹{{ item.subtotal }}
+
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="grand-total">
+
+                        <strong>Total</strong>
+
+                        <strong>₹{{ total }}</strong>
+
+                    </div>
+
+                    <button type="submit" class="checkout-btn">
+
+                        Place Order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

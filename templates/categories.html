@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Categories | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<!--=====================================
+CATEGORIES HERO
+======================================-->
+
+<section class="categories-page">
+
+{% for category in categories %}
+
+<a href="{% url 'category' category.id %}" class="category-card">
+
+    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+
+    <div class="category-info">
+
+        <h2>{{ category.name }}</h2>
+
+        <p>
+            Explore {{ category.name }} collection.
+        </p>
+
+        <span class="category-btn">
+            Explore →
+        </span>
+
+    </div>
+
+</a>
+
+{% endfor %}
+
+</section>
+
+{% endblock %}

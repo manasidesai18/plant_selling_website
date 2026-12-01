@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Address | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+<h1>Add New Address</h1>
+
+<div class="checkout-container">
+
+<div class="checkout-form">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="full_name"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<textarea
+name="address"
+placeholder="Complete Address"
+required></textarea>
+
+<input
+type="text"
+name="city"
+placeholder="City"
+required>
+
+<input
+type="text"
+name="state"
+placeholder="State"
+required>
+
+<input
+type="text"
+name="pincode"
+placeholder="Pincode"
+required>
+
+<button
+type="submit"
+class="checkout-btn">
+
+Save Address
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

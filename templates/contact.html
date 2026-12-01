@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Contact | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h1>Contact Us</h1>
+
+            <p>
+
+                We'd love to hear from you.
+
+            </p>
+
+            <div class="contact-item">
+
+                📍 Sindhudurg, Maharashtra
+
+            </div>
+
+            <div class="contact-item">
+
+                📞 +91 98765 43210
+
+            </div>
+
+            <div class="contact-item">
+
+                ✉ support@plantnest.com
+
+            </div>
+
+        </div>
+
+        <div class="contact-form">
+
+            <form>
+
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required>
+
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    required>
+
+                <input
+                    type="text"
+                    placeholder="Subject"
+                    required>
+
+                <textarea
+                    rows="6"
+                    placeholder="Your Message"
+                    required></textarea>
+
+                <button
+                    type="submit"
+                    class="shop-btn-main">
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

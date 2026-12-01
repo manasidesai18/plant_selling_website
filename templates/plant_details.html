@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ plant.name }} | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="details-section">
+
+    <div class="details-container">
+
+
+        <!-- =====================================
+             PLANT IMAGE
+        ====================================== -->
+
+        <div class="details-image">
+
+            <!-- WISHLIST HEART -->
+            <a href="{% url 'add_wishlist' plant.id %}"
+               class="plant-wishlist"
+               title="Add to Wishlist">
+
+                <span>♡</span>
+
+            </a>
+
+
+            {% if plant.image %}
+
+            <img src="{{ plant.image.url }}"
+                 alt="{{ plant.name }}">
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================
+             PLANT DETAILS
+        ====================================== -->
+
+        <div class="details-content">
+
+            <small class="category">
+                {{ plant.category.name }}
+            </small>
+
+
+            <h1>
+                {{ plant.name }}
+            </h1>
+
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+
+            <h2 class="price">
+                ₹{{ plant.price }}
+            </h2>
+
+
+            <p class="description">
+                {{ plant.description }}
+            </p>
+
+
+            <!-- PLANT CARE -->
+
+            <div class="care-box">
+
+                <h3>
+                    🌿 Plant Care Guide
+                </h3>
+
+
+                <div class="care-item">
+
+                    <span>
+                        ☀️ Sunlight
+                    </span>
+
+                    <p>
+                        {{ plant.light }}
+                    </p>
+
+                </div>
+
+
+                <div class="care-item">
+
+                    <span>
+                        💧 Watering Schedule
+                    </span>
+
+                    <p>
+                        {{ plant.water }}
+                    </p>
+
+                </div>
+
+
+                <div class="care-item">
+
+                    <span>
+                        💦 Humidity
+                    </span>
+
+                    <p>
+                        {{ plant.humidity }}
+                    </p>
+
+                </div>
+
+
+                <div class="care-item">
+
+                    <span>
+                        🌱 Fertilizer
+                    </span>
+
+                    <p>
+                        {{ plant.fertilizer }}
+                    </p>
+
+                </div>
+
+
+                {% if plant.care_guide %}
+
+                <div class="care-item">
+
+                    <span>
+                        📖 Care Instructions
+                    </span>
+
+                    <p>
+                        {{ plant.care_guide }}
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- STOCK -->
+
+            <div class="stock">
+
+                {% if plant.stock > 0 %}
+
+                <span class="in-stock">
+                    ✔ In Stock ({{ plant.stock }})
+                </span>
+
+                {% else %}
+
+                <span class="out-stock">
+                    Out of Stock
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ADD TO CART -->
+
+            <div class="details-buttons">
+
+                {% if plant.stock > 0 %}
+
+                <a href="{% url 'add_cart' plant.id %}"
+                   class="shop-btn-main">
+
+                    🛒 Add to Cart
+
+                </a>
+
+                {% else %}
+
+                <button type="button"
+                        class="shop-btn-disabled"
+                        disabled>
+
+                    Out of Stock
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

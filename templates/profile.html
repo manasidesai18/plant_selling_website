@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+My Profile | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <div class="profile-header">
+
+        <span>🌿 My Account</span>
+
+        <h1>Welcome, {{ request.user.username }}</h1>
+
+        <p>
+            Manage your account, orders and addresses from one place.
+        </p>
+
+    </div>
+
+    <div class="profile-grid">
+
+        <div class="profile-card">
+
+            <div class="profile-icon">
+                👤
+            </div>
+
+            <h3>Personal Details</h3>
+
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+        </div>
+
+        <a href="{% url 'my_orders' %}" class="profile-card">
+
+            <div class="profile-icon">
+                📦
+            </div>
+
+            <h3>My Orders</h3>
+
+            <p>
+                View your order history and order status.
+            </p>
+
+        </a>
+
+        <a href="{% url 'address' %}" class="profile-card">
+
+            <div class="profile-icon">
+                📍
+            </div>
+
+            <h3>My Addresses</h3>
+
+            <p>
+                Manage your saved delivery addresses.
+            </p>
+
+        </a>
+
+        <a href="{% url 'logout' %}" class="profile-card logout-card">
+
+            <div class="profile-icon">
+                🚪
+            </div>
+
+            <h3>Logout</h3>
+
+            <p>
+                Securely sign out of your account.
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

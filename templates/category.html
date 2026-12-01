@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ category.name }} | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="shop">
+
+    <div class="section-heading">
+
+        <span>Plant Collection</span>
+
+        <h1>{{ category.name }}</h1>
+
+        <p>
+            Explore beautiful indoor plants from this category.
+        </p>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        {% for plant in plants %}
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <!-- WISHLIST HEART -->
+                <a href="{% url 'add_wishlist' plant.id %}"
+                   class="plant-wishlist"
+                   title="Add to Wishlist">
+
+                    <span>♡</span>
+
+                </a>
+
+                <!-- PLANT IMAGE -->
+                <img src="{{ plant.image.url }}"
+                     alt="{{ plant.name }}">
+
+            </div>
+
+
+            <div class="product-content">
+
+                <small>
+                    {{ plant.category.name }}
+                </small>
+
+                <h3>
+                    {{ plant.name }}
+                </h3>
+
+                <p class="product-price">
+                    ₹{{ plant.price }}
+                </p>
+
+
+                <div class="product-buttons">
+
+                    <a href="{% url 'plant_details' plant.id %}"
+                       class="shop-btn-outline">
+                        View Details
+                    </a>
+
+                    {% if plant.stock > 0 %}
+
+                    <a href="{% url 'add_cart' plant.id %}"
+                       class="shop-btn-main">
+                        🛒 Add to Cart
+                    </a>
+
+                    {% else %}
+
+                    <button class="shop-btn-disabled"
+                            disabled>
+                        Out of Stock
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h3 class="no-products">
+            No Plants Available in this Category
+        </h3>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

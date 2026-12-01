@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Search | PlantNest
+{% endblock %}
+
+{% block content %}
+
+<section class="search-page">
+
+    <div class="section-heading">
+
+        <span>PlantNest</span>
+
+        <h1>Search Results</h1>
+
+        {% if query %}
+
+            <p>
+                Results for "<strong>{{ query }}</strong>"
+            </p>
+
+        {% else %}
+
+            <p>
+                Search for your favorite indoor plants.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for plant in plants %}
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+    <a href="{% url 'add_wishlist' plant.id %}"
+       class="plant-wishlist"
+       title="Add to Wishlist">
+
+        <span>♡</span>
+
+    </a>
+
+    <img src="{{ plant.image.url }}"
+         alt="{{ plant.name }}">
+
+</div>
+
+            <div class="product-content">
+
+                <small>
+                    {{ plant.category.name }}
+                </small>
+
+                <h3>
+                    {{ plant.name }}
+                </h3>
+
+                <p class="product-price">
+                    ₹{{ plant.price }}
+                </p>
+                     <div class="search-product-buttons">
+
+    <div class="search-product-buttons">
+
+    <a href="{% url 'add_cart' plant.id %}" class="shop-btn-main">
+        🛒 Add to Cart
+    </a>
+
+    <a
+        href="{% url 'plant_details' plant.id %}"
+        class="shop-btn-outline"
+    >
+        View Details
+    </a>
+
+</div>
+
+</div>
+             </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="no-products">
+
+            <h2>No plants found.</h2>
+
+            <p>
+                Try searching with another plant or category name.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
