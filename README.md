@@ -89,7 +89,7 @@ http://127.0.0.1:8000/
 ## 📸 Project Screenshots
 
 ### Homepage
-![Homepage](screenshots/homepage.png)
+![Homepage](screenshots/Homepage.png)
 
 ### Shop
 ![Shop](screenshots/shop.png)
