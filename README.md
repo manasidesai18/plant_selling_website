@@ -86,6 +86,16 @@ python manage.py runserver
 ```text
 http://127.0.0.1:8000/
 ```
+## 📸 Project Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Shop
+![Shop](screenshots/shop.png)
+
+### Shopping Cart
+![Cart](screenshots/cart.png)
 
 ## 👩‍💻 Developer
 
